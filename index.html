@@ -3,520 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>शुभ विवाह • Ujjawal & Uma</title>
+  <title>पाणिग्रहण संस्कार • Ujjawal & Uma</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Montserrat:wght@400;500;600&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --pichwai-teal: #0c3b36;
-      --deep-forest: #06211e;
-      --lotus-pink: #e86f8c;
-      --kumkum-red: #9e1b24;
-      --haldi-gold: #e5a93b;
-      --brass-light: #ffe299;
-      --cream-silk: #fcf5e8;
+      --royal-crimson: #590d16;
+      --deep-wine: #2d060b;
+      --saffron-glow: #ff8f00;
+      --gold-foil: #e6b85c;
+      --gold-light: #fff0c2;
+      --ivory-silk: #fdf6e9;
+      --emerald-accent: #134e4a;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
-      background: #041412;
-      color: #2c1810;
+      background: #1a0407;
+      color: #2b1410;
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
     }
 
-    /* FLOATING LOTUS PETALS */
-    #lotus-canvas {
+    /* FINGER-TOUCH FLOWER TRAIL CANVAS */
+    #touch-flower-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 999;
+      z-index: 9999;
     }
 
-    /* ================= SPLASH SCREEN: SHUBH KALASH RITUAL ================= */
-    #kalash-ritual {
+    /* ================= AUTO-CINEMATIC INTRO: GATHBANDHAN & AGNI ================= */
+    #gathbandhan-intro {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 40%, #14524b 0%, #051c19 100%);
-      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #69101b 0%, #240408 100%);
+      z-index: 9990;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       padding: 24px;
-      transition: opacity 1s ease, transform 1s ease;
+      animation: autoFadeOut 1.1s ease-in-out 3.6s forwards;
     }
 
-    #kalash-ritual.unlocked {
+    @keyframes autoFadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.06); visibility: hidden; pointer-events: none; }
+    }
+
+    .intro-shloka {
+      font-family: 'Rozha One', serif;
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      letter-spacing: 1px;
       opacity: 0;
-      transform: scale(1.08);
-      pointer-events: none;
+      animation: riseText 0.8s ease 0.2s forwards;
     }
 
-    .mantra-top {
-      font-family: 'Rozha One', serif;
-      color: var(--brass-light);
-      font-size: 1.05rem;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
-    }
-
-    .kalash-circle {
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(229,169,59,0.22) 0%, rgba(6,33,30,0.9) 75%);
-      border: 2px solid var(--haldi-gold);
-      box-shadow: 0 0 40px rgba(229,169,59,0.35), inset 0 0 25px rgba(229,169,59,0.2);
+    .knot-stage {
+      margin: 22px 0;
+      position: relative;
+      width: 240px;
+      height: 150px;
       display: flex;
       justify-content: center;
       align-items: center;
-      cursor: pointer;
-      animation: auraPulse 2.5s infinite ease-in-out;
-      position: relative;
     }
 
-    @keyframes auraPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(229,169,59,0.3); }
-      50% { transform: scale(1.04); box-shadow: 0 0 55px rgba(229,169,59,0.65); }
+    .cloth-left {
+      position: absolute;
+      left: 0;
+      width: 115px;
+      height: 44px;
+      background: linear-gradient(90deg, #ff9800, #ffd54f);
+      border-radius: 22px 0 0 22px;
+      border: 2px solid #fff0c2;
+      animation: slideLeftCloth 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+      transform: translateX(-80px);
+      opacity: 0;
     }
 
-    .ritual-title {
-      font-family: 'Yatra One', cursive;
-      font-size: 2.2rem;
-      color: var(--brass-light);
-      margin-top: 22px;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    .cloth-right {
+      position: absolute;
+      right: 0;
+      width: 115px;
+      height: 44px;
+      background: linear-gradient(90deg, #e91e63, #ad1457);
+      border-radius: 0 22px 22px 0;
+      border: 2px solid #fff0c2;
+      animation: slideRightCloth 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+      transform: translateX(80px);
+      opacity: 0;
     }
 
-    .ritual-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
-      color: #d7e6e3;
-      letter-spacing: 2.5px;
-      margin-top: 6px;
-    }
-
-    .tap-kalash-btn {
-      margin-top: 24px;
-      background: linear-gradient(135deg, #f3c669, #c48421);
-      color: #241106;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 30px;
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 1.5px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-      cursor: pointer;
-    }
-
-    /* ================= MAIN CONTAINER ================= */
-    .app-shell {
-      max-width: 460px;
-      margin: 0 auto;
-      background: var(--cream-silk);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 0 50px rgba(0,0,0,0.85);
-    }
-
-    /* BANDHANWAR & INTERACTIVE TEMPLE BELLS HEADER */
-    .temple-header {
-      background: linear-gradient(180deg, var(--deep-forest) 0%, var(--pichwai-teal) 100%);
-      padding: 0 0 34px 0;
-      text-align: center;
-      position: relative;
-      border-bottom: 5px solid var(--haldi-gold);
-    }
-
-    .bells-row {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
-      padding: 0 18px;
-      margin-bottom: 10px;
-    }
-
-    .bell-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      transform-origin: top center;
-    }
-
-    .bell-unit.ringing {
-      animation: swingBell 0.9s ease-in-out;
-    }
-
-    @keyframes swingBell {
-      0% { transform: rotate(0deg); }
-      20% { transform: rotate(16deg); }
-      40% { transform: rotate(-14deg); }
-      60% { transform: rotate(10deg); }
-      80% { transform: rotate(-6deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    .bell-hint {
-      font-size: 0.62rem;
-      color: var(--brass-light);
-      letter-spacing: 1.5px;
-      opacity: 0.85;
-      margin-bottom: 10px;
-    }
-
-    /* PICHWAI LOTUS HERO FRAME */
-    .hero-lotus-frame {
-      width: 84%;
-      margin: 12px auto 0 auto;
-      padding: 8px;
-      border-radius: 180px 180px 22px 22px;
-      background: linear-gradient(135deg, #f3c669, #9e6814, #f3c669);
-      box-shadow: 0 16px 35px rgba(0,0,0,0.5);
-      position: relative;
-    }
-
-    .hero-lotus-frame img {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      border-radius: 174px 174px 16px 16px;
-      display: block;
-    }
-
-    .couple-hero-names {
-      font-family: 'Yatra One', cursive;
-      font-size: 2.5rem;
-      color: var(--brass-light);
-      margin-top: 18px;
-      line-height: 1.1;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.5);
-    }
-
-    .wedding-date-ribbon {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 7px 22px;
-      background: var(--kumkum-red);
-      color: var(--brass-light);
-      border: 1.5px solid var(--haldi-gold);
-      border-radius: 25px;
-      font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-    }
-
-    /* LOTUS DIVIDER SVG */
-    .lotus-divider {
-      text-align: center;
-      margin: 26px 0 12px 0;
-    }
-
-    /* PARIVARIK NIMANTRAN (FAMILY BLESSINGS) */
-    .nimantran-box {
-      padding: 10px 22px 28px 22px;
-      text-align: center;
-    }
-
-    .hindi-heading {
-      font-family: 'Rozha One', serif;
-      font-size: 1.75rem;
-      color: var(--kumkum-red);
-    }
-
-    .eng-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 0.7rem;
-      letter-spacing: 3px;
-      color: #8f6118;
-      margin-bottom: 14px;
-    }
-
-    .shloka-card {
-      background: #fff;
-      border: 1.5px solid #e3c284;
-      border-radius: 16px;
-      padding: 18px 16px;
-      box-shadow: 0 8px 22px rgba(158,27,36,0.06);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.08rem;
-      line-height: 1.65;
-      color: #3d2317;
-    }
-
-    /* VAR-VADHU (GROOM & BRIDE) MEDALLIONS */
-    .var-vadhu-section {
-      background: linear-gradient(180deg, #f7ead4 0%, #efe0c4 100%);
-      padding: 32px 18px;
-      border-top: 2px solid #dfbe82;
-      border-bottom: 2px solid #dfbe82;
-      text-align: center;
-    }
-
-    .medallion-pair {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      margin-top: 18px;
-    }
-
-    .royal-person-card {
-      background: #fffcf7;
-      border: 2px solid var(--haldi-gold);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      text-align: left;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.07);
-    }
-
-    .royal-person-card.reverse {
-      flex-direction: row-reverse;
-      text-align: right;
-    }
-
-    .royal-person-card img {
-      width: 112px;
-      height: 135px;
-      object-fit: cover;
-      border-radius: 56px 56px 12px 12px;
-      border: 2.5px solid var(--kumkum-red);
-      flex-shrink: 0;
-    }
-
-    .person-tag {
-      font-family: 'Rozha One', serif;
-      font-size: 0.85rem;
-      color: var(--kumkum-red);
-    }
-
-    .person-name {
-      font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--pichwai-teal);
-      margin: 2px 0 4px 0;
-    }
-
-    .person-parents {
-      font-size: 0.78rem;
-      color: #5e4132;
-      line-height: 1.4;
-    }
-
-    /* SHAHI VIP INVITATION PASSES (EVENTS) */
-    .events-pass-section {
-      background: var(--pichwai-teal);
-      padding: 36px 20px;
-      color: var(--cream-silk);
-      text-align: center;
-    }
-
-    .shahi-ticket {
-      background: var(--cream-silk);
-      color: #2c1810;
-      border-radius: 18px;
-      margin: 18px 0;
-      overflow: hidden;
-      border: 2px solid var(--haldi-gold);
-      box-shadow: 0 14px 30px rgba(0,0,0,0.4);
-      text-align: left;
-      position: relative;
-    }
-
-    .ticket-top {
-      background: linear-gradient(90deg, var(--kumkum-red), #731017);
-      color: var(--brass-light);
-      padding: 10px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'Cinzel', serif;
-      font-size: 0.75rem;
-      letter-spacing: 1.5px;
-    }
-
-    .ticket-body {
-      padding: 18px;
-      border-bottom: 2px dashed #d6b67c;
-      position: relative;
-    }
-
-    .ticket-event-name {
-      font-family: 'Yatra One', cursive;
-      font-size: 1.75rem;
-      color: var(--kumkum-red);
-    }
-
-    .ticket-meta {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--pichwai-teal);
-      margin-top: 6px;
-    }
-
-    .ticket-venue {
-      font-size: 0.82rem;
-      color: #5a3c2e;
-      margin-top: 3px;
-    }
-
-    .ticket-footer {
-      padding: 12px 18px;
-      background: #f5ebd8;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .direction-btn {
-      background: var(--pichwai-teal);
-      color: var(--brass-light);
-      text-decoration: none;
-      padding: 7px 16px;
-      border-radius: 20px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-
-    /* COUNTDOWN & GALLERY */
-    .memories-section {
-      padding: 34px 20px;
-      text-align: center;
-    }
-
-    .timer-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 16px 0 28px 0;
-    }
-
-    .t-box {
-      background: #fff;
-      border: 1.5px solid var(--haldi-gold);
-      border-radius: 12px;
-      padding: 10px 4px;
-    }
-    .t-num {
-      font-family: 'Cinzel', serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--kumkum-red);
-    }
-    .t-lbl {
-      font-size: 0.58rem;
-      font-weight: 600;
-      color: #6b4c3b;
-    }
-
-    .photo-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .photo-cards img {
-      width: 100%;
-      height: 215px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid var(--haldi-gold);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-    }
-
-    /* RSVP FORM */
-    .rsvp-card {
-      background: #fff;
-      border: 2px solid var(--haldi-gold);
-      border-radius: 18px;
-      padding: 22px 18px;
-      margin-top: 28px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.07);
-    }
-
-    .rsvp-input {
-      width: 100%;
-      padding: 11px 14px;
-      margin: 7px 0;
-      border: 1.5px solid #dec089;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      background: #fffdf9;
-    }
-
-    .whatsapp-submit {
-      width: 100%;
-      padding: 13px;
-      margin-top: 8px;
-      background: linear-gradient(135deg, var(--kumkum-red), #690f15);
-      color: var(--brass-light);
-      border: 1.5px solid var(--haldi-gold);
-      border-radius: 26px;
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 1.5px;
-      cursor: pointer;
-    }
-
-    /* FLOATING AUDIO BUTTON */
-    .audio-fab {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      width: 48px;
-      height: 48px;
+    .sacred-knot-medallion {
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
-      background: var(--kumkum-red);
-      color: var(--brass-light);
-      border: 2px solid var(--haldi-gold);
-      font-size: 1.2rem;
+      background: radial-gradient(circle, #fff3cd, #d99b26);
+      border: 3px solid #fff;
+      box-shadow: 0 0 35px rgba(255, 193, 7, 0.85);
       display: flex;
       justify-content: center;
       align-items: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
-      z-index: 1000;
-      cursor: pointer;
+      z-index: 3;
+      transform: scale(0);
+      animation: popKnot 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s forwards;
     }
-  </style>
-</head>
-<body>
 
-  <canvas id="lotus-canvas"></canvas>
+    @keyframes slideLeftCloth {
+      to { transform: translateX(12px); opacity: 1; }
+    }
+    @keyframes slideRightCloth {
+      to { transform: translateX(-12px); opacity: 1; }
+    }
+    @keyframes popKnot {
+      to { transform: scale(1); }
+    }
+    @keyframes riseText {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  <audio id="bg-music" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- ================= 1. SHUBH KALASH RITUAL OVERLAY ================= -->
-  <div id="kalash-ritual">
-    <div class="mantra-top">॥ श्री गणेशाय नमः ॥</div>
-
-    <div class="kalash-circle" onclick="startCeremony()">
-      <!-- Custom Brass Kalash & Nariyal SVG -->
-      <svg width="135" height="145" viewBox="0 0 140 150">
-        <!-- Mango Leaves -->
-        <path d="M50,55 Q25,30 35,15 Q52,32 60,52 Z" fill="#2e7d32"/>
-        <path d="M90,55 Q115,30 105,15 Q88,32 80,52 Z" fill="#2e7d32"/>
-        <path d="M60,50 Q45,20 58,8 Q68,28 68,50 Z" fill="#43a047"/>
-        <path d="M80,50 Q95,20 82,8 Q72,28 72,50 Z" fill="#43a047"/>
-        <!-- Coconut (Nariyal) -->
-        <ellipse cx="70" cy="44" rx="20" ry="24" fill="#6d4c41" stroke="#4e342e" stroke-width="2"/>
-        <path d="M62,26 Q70,42 64,62 M76,26 Q68,42 75,62" stroke="#4e342e" stroke-width="1.5" fill="none"/>
-        <!-- Brass Kalash Pot -->
-        <path d="M48,58 L92,58 L86,68 C108,76 112,115 88,134 L52,134 C28,115
+    .intro-couple {
+      font-family: 'Yatra One', cursive;
+      font-size: 2.3rem;
+      color: var(--gold-light);
+      opacity: 0;
+      animation: riseText 0.8s ease 1.7
